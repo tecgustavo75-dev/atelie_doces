@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>BS Ateliê de Doces</title>
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="BS Ateliê de Doces - Doces artesanais feitos com amor"
+    />
+    <meta
+      name="keywords"
+      content="doces artesanais, sobremesas, doces gourmet"
+    />
+    <meta name="author" content="BS Ateliê de Doces" />
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json" />
+  </head>
+
+  <body>
+    <!-- BOTÃO WHATSAPP -->
+    <a
+      href="https://wa.me/5579999862284"
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <img src="./assets/icons8-whatsapp-50.png" alt="Ícone do WhatsApp"
+    /></a>
+
+    <header class="menu">
+      <div class="logo">BS Ateliê de Doces</div>
+
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="contato.html">Contato</a>
+
+        <!-- CARRINHO NO MENU -->
+        <div class="menu-carrinho">
+          <button class="btn-carrinho-menu">🛒</button>
+
+          <div class="dropdown-carrinho">
+            <h3>🛒 Carrinho</h3>
+            <ul id="listaCarrinho"></ul>
+            <p>Total: R$ <span id="total">0</span></p>
+            <button onclick="finalizarPedido()">Finalizar no WhatsApp</button>
+          </div>
+        </div>
+
+        <button id="darkToggle">🌙</button>
+      </nav>
+    </header>
+
+    <!-- SPLASH SCREEN -->
+    <div id="splash">
+      <div class="slider">
+        <img src="./assets/palheta-italiana.jpeg" class="active" />
+        <img src="./assets/braune.jpeg" />
+        <img src="./assets/surpresa-morango.jpeg" />
+      </div>
+
+      <div class="splash-content">
+        <h1>BS Ateliê de Doces</h1>
+        <p>Doces artesanais feitos com amor</p>
+        <button id="enterBtn">Entrar</button>
+      </div>
+    </div>
+
+    <!-- CARRINHO -->
+    <div id="carrinho">
+      <h3>🛒 Carrinho</h3>
+      <ul id="listaCarrinho"></ul>
+      <p>Total: R$ <span id="total">0</span></p>
+      <button onclick="finalizarPedido()">Finalizar no WhatsApp</button>
+    </div>
+
+    <!-- CATÁLOGO -->
+    <main id="catalogo">
+      <h1 class="titulo">Catálogo</h1>
+
+      <div class="container">
+        <!-- CARD -->
+        <div class="card doces">
+          <img src="./assets/surpresa-morango.jpeg" alt="Surpresa de Morango" />
+          <h3>Surpresa de Morango</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Surpresa de Morango', 10)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card doces">
+          <img src="./assets/palha-italiana.jpeg" />
+          <h3>Palha Italiana</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Palha Italiana', 10)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/bolo no pote.jpeg" />
+          <h3>Bolo no Pote</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Bolo no Pote', 10)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/Açaí-garrafa.jpg" />
+          <h3>Açaí na Garrafa</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Açair na garrafa', 10)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/bomba de ninho com nuntela.jpeg" />
+          <h3>Bomba de ninho com nuntela</h3>
+          <p class="preco">R$ 10,00</p>
+          <button
+            onclick="adicionarCarrinho('Bomaba de ninho com nuntela', 10)"
+          >
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/braune.jpeg" />
+          <h3>Broune</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Broune', 10)">Adicionar</button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/geladinho gurmet.jpeg" />
+          <h3>Geladinho Gourmet</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('Geladinho-Gourmet', 10)">
+            Adicionar
+          </button>
+        </div>
+
+        <div class="card bolos">
+          <img src="./assets/palheta-italiana.jpeg" />
+          <h3>Palha Italiana</h3>
+          <p class="preco">R$ 10,00</p>
+          <button onclick="adicionarCarrinho('palha-italiana', 10)">
+            Adicionar
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- INSTAGRAM -->
+    <section class="instagram">
+      <h2>Siga no Instagram</h2>
+      <a href="https://instagram.com/bsateliededoces" target="_blank"
+        >@bsateliededoces</a
+      >
+    </section>
+
+    <!-- PIX -->
+    <section class="pix">
+      <p>💰 Pagamento via Pix</p>
+      <p><strong>Chave:</strong> 79999862284</p>
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      let carrinho = []
+      let total = 0
+
+      function adicionarCarrinho(nome, preco) {
+        carrinho.push({ nome, preco })
+        total += preco
+        atualizarCarrinho()
+      }
+
+      function atualizarCarrinho() {
+        const lista = document.getElementById("listaCarrinho")
+        lista.innerHTML = ""
+        carrinho.forEach((item) => {
+          lista.innerHTML += `<li>${item.nome} - R$ ${item.preco}</li>`
+        })
+        document.getElementById("total").innerText = total
+      }
+
+      function finalizarPedido() {
+        let msg = "Olá! Meu pedido:%0A"
+        carrinho.forEach((i) => (msg += `- ${i.nome} (R$ ${i.preco})%0A`))
+        msg += `%0ATotal: R$ ${total}`
+        window.open(`https://wa.me/5579999862284?text=${msg}`)
+      }
+
+      // Splash
+      document.getElementById("enterBtn").onclick = () => {
+        document.getElementById("splash").style.display = "none"
+      }
+
+      // Dark mode
+      document.getElementById("darkToggle").onclick = () => {
+        document.body.classList.toggle("dark")
+      }
+
+      // Slider
+      const slides = document.querySelectorAll(".slider img")
+      let index = 0
+      setInterval(() => {
+        slides[index].classList.remove("active")
+        index = (index + 1) % slides.length
+        slides[index].classList.add("active")
+      }, 3000)
+
+      // PWA
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js")
+      }
+    </script>
+  </body>
+</html>

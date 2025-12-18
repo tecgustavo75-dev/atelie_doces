@@ -1,0 +1,28 @@
+<h2>Painel de Produtos</h2>
+
+<input id="nomeProduto" placeholder="Nome" />
+<input id="precoProduto" placeholder="Preço" />
+<button onclick="salvarProduto()">Salvar</button>
+
+<ul id="produtos"></ul>
+
+<script>
+  let produtos = JSON.parse(localStorage.getItem("produtos")) || []
+
+  function salvarProduto() {
+    const nome = nomeProduto.value
+    const preco = precoProduto.value
+    produtos.push({ nome, preco })
+    localStorage.setItem("produtos", JSON.stringify(produtos))
+    listar()
+  }
+
+  function listar() {
+    produtos.innerHTML = ""
+    produtos.forEach((p) => {
+      produtos.innerHTML += `<li>${p.nome} - R$ ${p.preco}</li>`
+    })
+  }
+
+  listar()
+</script>
